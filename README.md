@@ -1,3 +1,7 @@
+<p align="center">
+  <img src=".github/banner.png" alt="IBM Bob the Builder — multi-model orchestration, embedded security, deep system awareness" width="100%"/>
+</p>
+
 # 🦺 ibm-bob-the-builder
 
 > **Can we build it on IBM watsonx? Yes we can.**
@@ -7,6 +11,48 @@ A complete, opinionated, agent-ready skill for building anything on the
 streaming — from the command line, with copy-pasteable recipes, real
 gotchas documented, and sales-enablement prep for the Product Sales SME
 role at IBM.
+
+## Why IBM Bob
+
+With **multi-model orchestration**, **embedded security**, and **deep
+system awareness**, IBM Bob enables teams to coordinate change across
+tools, teams and environments. It helps unlock productivity gains while
+balancing cost, quality and performance:
+
+### 🚀 More engagement
+
+Remove friction, automate the busywork and let developers focus on
+building while preserving the control, flexibility and reliability they
+expect from serious developer tools.
+
+### 🎯 More outcomes
+
+Shift from isolated AI tools to coordinated, end-to-end delivery by
+applying agentic workflows across the SDLC to accelerate modernization,
+testing and deployment at scale.
+
+### 🔐 More trust
+
+Embed security and governance directly into development workflows with
+prompt normalization, sensitive data detection and continuous policy
+enforcement to reduce AI risk as systems evolve.
+
+### ⚙️ More efficiency
+
+Gain real-time visibility into AI usage and budgets to align spend with
+outcomes, while optimizing cost, performance and accuracy through
+multi-model orchestration — dynamically routing each task to the right
+model without trial and error or lock-in.
+
+## Proof points
+
+| Metric | Result |
+|---|---|
+| **≈90% faster delivery** | 30 days → ~3 days |
+| **160+ hours saved** | through automated refactoring |
+| **Zero defects** | post-deployment |
+
+## Architecture
 
 ```
                   IBM watsonx Data Fabric

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IBM Bob the Builder — banner</title>
+<style>
+  /* Exact GitHub social-preview / open-graph size */
+  :root {
+    --blue-900: #0a1d8c;
+    --blue-700: #1c3df0;
+    --blue-600: #2c4dff;
+    --blue-500: #4d6cff;
+    --blue-100: #d6e3ff;
+    --blue-050: #ecf2ff;
+    --ink:      #0e1739;
+    --ink-soft: #4a5680;
+    --white:    #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px; height: 640px;
+    font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(135deg, #f8faff 0%, #ecf2ff 60%, #d6e3ff 100%);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Decorative "document" silhouettes — match the reference image */
+  .doc {
+    position: absolute;
+    background: var(--white);
+    border: 2px solid var(--blue-100);
+    border-radius: 16px;
+  }
+  .doc::before, .doc::after {
+    content: "";
+    position: absolute;
+    left: 18px; right: 18px;
+    height: 6px;
+    background: var(--blue-100);
+    border-radius: 3px;
+  }
+  .doc::before { top: 18px; }
+  .doc::after  { top: 34px; right: 50%; }
+
+  .doc.tl { width: 110px; height: 140px; top: 30px;  left:  -30px; opacity: 0.45; }
+  .doc.bl { width: 130px; height: 160px; top: 440px; left:  20px;  opacity: 0.65; }
+  .doc.tr { width: 150px; height: 180px; top: 20px;  right: -40px; opacity: 0.5;  transform: rotate(6deg); }
+  .doc.br { width: 100px; height: 130px; top: 470px; right: 30px;  opacity: 0.55; transform: rotate(-4deg); }
+
+  /* Layout */
+  .stage {
+    position: relative;
+    width: 1280px; height: 640px;
+    padding: 50px 60px;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  /* Robot mascot */
+  .mascot {
+    position: relative;
+    width: 320px; height: 480px;
+    margin: 0 auto;
+  }
+
+  /* "code editor" frame behind robot */
+  .editor {
+    position: absolute;
+    width: 220px; height: 270px;
+    top: 0; right: -20px;
+    background: var(--white);
+    border: 3px solid var(--blue-100);
+    border-radius: 18px;
+    z-index: 1;
+    box-shadow: 0 8px 32px rgba(28,61,240,0.08);
+  }
+  .editor .tab {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 36px;
+    background: var(--blue-050);
+    border-bottom: 2px solid var(--blue-100);
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 0 14px;
+  }
+  .editor .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--blue-100);
+  }
+  .editor .line {
+    position: absolute;
+    left: 18px; right: 18px;
+    height: 6px;
+    background: var(--blue-100);
+    border-radius: 3px;
+  }
+  .editor .line:nth-of-type(1) { top: 58px;  width: 70%; }
+  .editor .line:nth-of-type(2) { top: 80px;  width: 85%; }
+  .editor .line:nth-of-type(3) { top: 102px; width: 60%; }
+  .editor .line:nth-of-type(4) { top: 124px; width: 78%; }
+  .editor .line:nth-of-type(5) { top: 146px; width: 50%; }
+  .editor .line:nth-of-type(6) { top: 168px; width: 72%; }
+  .editor .line:nth-of-type(7) { top: 190px; width: 65%; }
+  .editor .line:nth-of-type(8) { top: 212px; width: 80%; }
+
+  /* Robot body — pure CSS approximation of the reference cartoon */
+  .robot {
+    position: absolute;
+    width: 280px;
+    bottom: 0; left: 20px;
+    z-index: 2;
+    filter: drop-shadow(0 12px 24px rgba(28,61,240,0.18));
+  }
+  .robot svg { width: 100%; height: auto; display: block; }
+
+  /* Right column — content */
+  .content { position: relative; z-index: 2; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue-700);
+    background: var(--blue-050);
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--blue-100);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 64px;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    background: linear-gradient(120deg, var(--blue-900) 0%, var(--blue-600) 60%, var(--blue-500) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 6px;
+  }
+  .tagline {
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 22px;
+    max-width: 720px;
+  }
+  .tagline b { color: var(--ink); font-weight: 700; }
+
+  /* Stat cards */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+    max-width: 760px;
+  }
+  .stat {
+    background: var(--white);
+    border: 2px solid var(--blue-100);
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 6px 18px rgba(28,61,240,0.08);
+  }
+  .stat .big {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 4px;
+  }
+  .stat .lbl { font-size: 12px; color: var(--ink-soft); font-weight: 600; line-height: 1.25; }
+
+  /* Pillar badges */
+  .pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 760px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue-700);
+    background: var(--white);
+    border: 1.5px solid var(--blue-100);
+    border-radius: 999px;
+    padding: 8px 16px 8px 12px;
+    box-shadow: 0 2px 6px rgba(28,61,240,0.06);
+  }
+  .pill .emoji { font-size: 18px; }
+
+  /* IBM-style square accent at the very bottom */
+  .ribbon {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg,
+      var(--blue-700) 0%, var(--blue-500) 25%,
+      var(--blue-600) 50%, var(--blue-700) 75%,
+      var(--blue-900) 100%);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- Background documents -->
+  <div class="doc tl"></div>
+  <div class="doc bl"></div>
+  <div class="doc tr"></div>
+  <div class="doc br"></div>
+
+  <!-- LEFT: Mascot -->
+  <div class="mascot">
+    <div class="editor">
+      <div class="tab">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+      <div class="line"></div><div class="line"></div><div class="line"></div>
+      <div class="line"></div><div class="line"></div><div class="line"></div>
+      <div class="line"></div><div class="line"></div>
+    </div>
+
+    <div class="robot">
+      <!-- Bob the Builder robot, hand-drawn SVG matching reference -->
+      <svg viewBox="0 0 280 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hat" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%"  stop-color="#2c4dff"/>
+            <stop offset="100%" stop-color="#1c3df0"/>
+          </linearGradient>
+          <linearGradient id="hatShadow" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%"  stop-color="#4d6cff"/>
+            <stop offset="100%" stop-color="#1c3df0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Hard hat brim -->
+        <ellipse cx="140" cy="92" rx="106" ry="20" fill="url(#hat)" stroke="#0e1739" stroke-width="3"/>
+        <!-- Hard hat dome -->
+        <path d="M 50 92 Q 50 18 140 18 Q 230 18 230 92 Z" fill="url(#hat)" stroke="#0e1739" stroke-width="3"/>
+        <!-- Hat highlight -->
+        <path d="M 80 60 Q 100 30 140 28" stroke="#a8b8ff" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+        <!-- Hat band -->
+        <rect x="48" y="84" width="184" height="10" fill="#0e1739" opacity="0.25"/>
+
+        <!-- Head -->
+        <rect x="64" y="92" width="152" height="118" rx="22" fill="#f4f6fb" stroke="#0e1739" stroke-width="3"/>
+        <!-- Antenna -->
+        <line x1="140" y1="92" x2="140" y2="76" stroke="#0e1739" stroke-width="3"/>
+        <circle cx="140" cy="73" r="5" fill="#1c3df0" stroke="#0e1739" stroke-width="2"/>
+        <!-- Eyes (oval, large, friendly) -->
+        <ellipse cx="108" cy="148" rx="11" ry="14" fill="#0e1739"/>
+        <ellipse cx="172" cy="148" rx="11" ry="14" fill="#0e1739"/>
+        <ellipse cx="111" cy="143" rx="3.5" ry="4.5" fill="#ffffff"/>
+        <ellipse cx="175" cy="143" rx="3.5" ry="4.5" fill="#ffffff"/>
+        <!-- Mouth (smile) -->
+        <path d="M 116 178 Q 140 196 164 178" stroke="#0e1739" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <!-- Cheek blush -->
+        <ellipse cx="86"  cy="175" rx="8" ry="5" fill="#ffb3c1" opacity="0.45"/>
+        <ellipse cx="194" cy="175" rx="8" ry="5" fill="#ffb3c1" opacity="0.45"/>
+        <!-- Ear panels -->
+        <rect x="56"  y="130" width="14" height="40" rx="6" fill="#d6e3ff" stroke="#0e1739" stroke-width="3"/>
+        <rect x="210" y="130" width="14" height="40" rx="6" fill="#d6e3ff" stroke="#0e1739" stroke-width="3"/>
+
+        <!-- Body / torso -->
+        <rect x="56" y="210" width="168" height="118" rx="20" fill="#f4f6fb" stroke="#0e1739" stroke-width="3"/>
+        <!-- Code badge on chest -->
+        <rect x="86" y="232" width="108" height="68" rx="14" fill="#ffffff" stroke="#0e1739" stroke-width="3"/>
+        <text x="140" y="278" font-family="ui-monospace, 'SF Mono', Menlo, monospace"
+              font-weight="900" font-size="32" fill="#1c3df0"
+              text-anchor="middle">&lt;/&gt;</text>
+
+        <!-- Arms (small, by sides) -->
+        <rect x="40"  y="222" width="20" height="68" rx="10" fill="#f4f6fb" stroke="#0e1739" stroke-width="3"/>
+        <rect x="220" y="222" width="20" height="68" rx="10" fill="#f4f6fb" stroke="#0e1739" stroke-width="3"/>
+        <!-- Hands -->
+        <circle cx="50"  cy="298" r="13" fill="#1c3df0" stroke="#0e1739" stroke-width="3"/>
+        <circle cx="230" cy="298" r="13" fill="#1c3df0" stroke="#0e1739" stroke-width="3"/>
+
+        <!-- Legs / feet (chunky boots like reference) -->
+        <rect x="82"  y="328" width="40" height="32" rx="10" fill="#1c3df0" stroke="#0e1739" stroke-width="3"/>
+        <rect x="158" y="328" width="40" height="32" rx="10" fill="#1c3df0" stroke="#0e1739" stroke-width="3"/>
+        <!-- Sole highlight -->
+        <rect x="82"  y="354" width="40" height="6" fill="#0a1d8c" opacity="0.5"/>
+        <rect x="158" y="354" width="40" height="6" fill="#0a1d8c" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- RIGHT: Content -->
+  <div class="content">
+    <div class="eyebrow">🦺 github.com/slysik/ibm-bob-the-builder</div>
+    <h1>IBM Bob the Builder</h1>
+    <p class="tagline">
+      <b>Multi-model orchestration · embedded security · deep system awareness.</b>
+      Coordinate change across tools, teams and environments — and build anything on IBM watsonx.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="big">~90%</div>
+        <div class="lbl">faster delivery<br>30 days → ~3 days</div>
+      </div>
+      <div class="stat">
+        <div class="big">160+ hrs</div>
+        <div class="lbl">saved via automated refactoring</div>
+      </div>
+      <div class="stat">
+        <div class="big">Zero</div>
+        <div class="lbl">defects post‑deployment</div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <span class="pill"><span class="emoji">🚀</span>More engagement</span>
+      <span class="pill"><span class="emoji">🎯</span>More outcomes</span>
+      <span class="pill"><span class="emoji">🔐</span>More trust</span>
+      <span class="pill"><span class="emoji">⚙️</span>More efficiency</span>
+    </div>
+  </div>
+
+  <div class="ribbon"></div>
+</div>
+</body>
+</html>

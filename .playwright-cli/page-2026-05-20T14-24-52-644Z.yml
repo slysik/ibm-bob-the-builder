@@ -1,0 +1,32 @@
+- generic [ref=e2]:
+  - img [ref=e22]:
+    - generic [ref=e40]: </>
+  - generic [ref=e49]:
+    - generic [ref=e50]: 🦺 github.com/slysik/ibm-bob-the-builder
+    - heading "IBM Bob the Builder" [level=1] [ref=e51]
+    - paragraph [ref=e52]: Multi-model orchestration · embedded security · deep system awareness. Coordinate change across tools, teams and environments — and build anything on IBM watsonx.
+    - generic [ref=e53]:
+      - generic [ref=e54]:
+        - generic [ref=e55]: ~90%
+        - generic [ref=e56]:
+          - text: faster delivery
+          - text: 30 days → ~3 days
+      - generic [ref=e57]:
+        - generic [ref=e58]: 160+ hrs
+        - generic [ref=e59]: saved via automated refactoring
+      - generic [ref=e60]:
+        - generic [ref=e61]: Zero
+        - generic [ref=e62]: defects post‑deployment
+    - generic [ref=e63]:
+      - generic [ref=e64]:
+        - generic [ref=e65]: 🚀
+        - text: More engagement
+      - generic [ref=e66]:
+        - generic [ref=e67]: 🎯
+        - text: More outcomes
+      - generic [ref=e68]:
+        - generic [ref=e69]: 🔐
+        - text: More trust
+      - generic [ref=e70]:
+        - generic [ref=e71]: ⚙️
+        - text: More efficiency
