@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+.venv*/
+
+# Node / bun
+node_modules/
+
+# ─────────────────────────────────────────────
+# Real credentials — never commit
+# ─────────────────────────────────────────────
+.env
+.env.*
+!.env.sample
+!.env.*.sample
+.cos-hmac.json
+*.pem
+*.key
+
+# IBM Cloud CLI session metadata
+.bluemix/
+
+# ─────────────────────────────────────────────
+# Local-only state (don't pollute the public repo)
+# ─────────────────────────────────────────────
+# Build artifacts — regenerate via ./scripts/build-mobile-docs.sh
+# Uncomment to ignore (we currently commit them for easy iPhone download)
+# mobile/
+
+# Ephemeral work
+tmp/
+.scratch/

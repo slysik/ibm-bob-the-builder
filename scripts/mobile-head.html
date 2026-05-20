@@ -1,0 +1,170 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0f1b2d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f9f9f7" media="(prefers-color-scheme: light)">
+<style>
+  :root {
+    --bg:       #f9f9f7;
+    --fg:       #18181b;
+    --muted:    #5b6470;
+    --accent:   #0050cc;
+    --border:   #d5d8dd;
+    --code-bg:  #f1f1ee;
+    --code-fg:  #2b2b34;
+    --quote-bg: #eef0f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:       #0f1b2d;
+      --fg:       #e7eaee;
+      --muted:    #9aa3af;
+      --accent:   #6aa1ff;
+      --border:   #2a3550;
+      --code-bg:  #16243b;
+      --code-fg:  #d6deec;
+      --quote-bg: #15243a;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          system-ui, "Segoe UI", Roboto, sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    margin: 0;
+    padding: max(env(safe-area-inset-top), 12px)
+             max(env(safe-area-inset-right), 16px)
+             max(env(safe-area-inset-bottom), 32px)
+             max(env(safe-area-inset-left), 16px);
+    max-width: 740px;
+    margin-left: auto; margin-right: auto;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+    line-height: 1.25;
+    margin: 1.8em 0 0.5em;
+    letter-spacing: -0.01em;
+  }
+  h1 { font-size: 1.85em; border-bottom: 2px solid var(--border); padding-bottom: 0.25em; margin-top: 2.5em; }
+  h2 { font-size: 1.45em; border-bottom: 1px solid var(--border); padding-bottom: 0.15em; }
+  h3 { font-size: 1.2em; color: var(--accent); }
+  h4 { font-size: 1.05em; color: var(--muted); }
+  p, ul, ol { margin: 0.75em 0; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin: 0.3em 0; }
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent);
+    /* bigger touch target */
+    padding: 2px 0;
+  }
+  a:hover, a:active { border-bottom-style: solid; }
+  small { color: var(--muted); font-size: 0.82em; }
+
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 2px 5px;
+    border-radius: 4px;
+    word-break: break-word;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 0.85em;
+    line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; }
+
+  blockquote {
+    background: var(--quote-bg);
+    border-left: 4px solid var(--accent);
+    margin: 1em 0;
+    padding: 0.6em 1em;
+    border-radius: 0 6px 6px 0;
+  }
+  blockquote p { margin: 0.4em 0; }
+
+  /* tables — make them horizontally scrollable on iPhone */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+    margin: 1em 0;
+    max-width: 100%;
+    font-size: 0.92em;
+  }
+  th, td { padding: 8px 10px; border: 1px solid var(--border); text-align: left; }
+  th { background: var(--code-bg); font-weight: 600; }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+
+  /* Pandoc generates id-anchored sections with class="section" */
+  section { scroll-margin-top: 60px; }
+
+  /* TOC */
+  #TOC, nav#TOC {
+    background: var(--code-bg);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 1em 0 2em;
+  }
+  #TOC > ul, nav#TOC > ul { margin: 0; padding-left: 1.2em; }
+  #TOC ul ul, nav#TOC ul ul { padding-left: 1.1em; }
+  #TOC a, nav#TOC a {
+    border-bottom: none;
+    display: inline-block;
+    padding: 4px 0;
+  }
+  #TOC li, nav#TOC li { margin: 0.15em 0; }
+
+  /* the giant H1 page title pandoc emits */
+  header#title-block-header { margin-bottom: 1em; }
+  header#title-block-header h1.title { font-size: 1.6em; margin-top: 0; border-bottom: none; }
+  header#title-block-header .author, header#title-block-header .date { color: var(--muted); font-size: 0.85em; }
+
+  /* "back to top" floating button */
+  .back-to-top {
+    position: fixed;
+    right: 16px; bottom: 16px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 48px; height: 48px;
+    font-size: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    opacity: 0.85;
+    z-index: 99;
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  .back-to-top:active { opacity: 1; transform: scale(0.96); }
+</style>
+<script>
+  // Show "back to top" once the user scrolls
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.createElement('button');
+    btn.className = 'back-to-top';
+    btn.innerHTML = '↑';
+    btn.setAttribute('aria-label', 'Back to top');
+    btn.style.display = 'none';
+    btn.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    document.body.appendChild(btn);
+    window.addEventListener('scroll', function () {
+      btn.style.display = window.scrollY > 600 ? 'block' : 'none';
+    }, { passive: true });
+  });
+</script>
