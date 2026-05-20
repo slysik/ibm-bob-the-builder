@@ -35,3 +35,6 @@ node_modules/
 # Ephemeral work
 tmp/
 .scratch/
+
+# Playwright CLI session artifacts
+.playwright-cli/
